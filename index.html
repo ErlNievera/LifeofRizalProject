@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rizal: Footsteps of a Hero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --sepia: #c8a96e;
+    --sepia-light: #e8d5b0;
+    --sepia-pale: #f5ede0;
+    --ink: #2a1f14;
+    --ink-mid: #5a4a38;
+    --ink-faint: #9a8a78;
+    --parchment: #faf4e8;
+    --parchment-dark: #ede4d0;
+    --red-accent: #8b2020;
+    --gold: #b8960c;
+    --section-max: 720px;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+ 
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+ 
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    height: 52px;
+    border-bottom: 2px solid var(--sepia);
+  }
+ 
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--sepia-light);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+ 
+  .nav-menu-btn {
+    background: none;
+    border: 1px solid var(--sepia);
+    color: var(--sepia-light);
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'EB Garamond', serif;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+  .nav-menu-btn:hover { background: var(--sepia); color: var(--ink); }
+ 
+  /* ── SIDE DRAWER ── */
+  .drawer-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(42,31,20,0.6);
+    z-index: 200;
+  }
+  .drawer-overlay.open { display: block; }
+ 
+  .drawer {
+    position: fixed;
+    top: 0; right: -280px;
+    width: 280px;
+    height: 100vh;
+    background: var(--ink);
+    border-left: 2px solid var(--sepia);
+    z-index: 201;
+    transition: right 0.3s ease;
+    padding: 1.5rem 1.25rem;
+    overflow-y: auto;
+  }
+  .drawer.open { right: 0; }
+ 
+  .drawer-close {
+    background: none;
+    border: none;
+    color: var(--sepia-light);
+    font-size: 22px;
+    cursor: pointer;
+    float: right;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+ 
+  .drawer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--sepia);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin: 1.5rem 0 0.75rem;
+    border-bottom: 1px solid rgba(200,169,110,0.3);
+    padding-bottom: 0.5rem;
+  }
+  .drawer h3:first-of-type { margin-top: 0.5rem; }
+ 
+  .drawer a {
+    display: block;
+    color: var(--sepia-light);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 5px 0;
+    transition: color 0.2s;
+  }
+  .drawer a:hover { color: var(--sepia); }
+ 
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 80px 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+ 
+  .inner {
+    width: 100%;
+    max-width: var(--section-max);
+  }
+ 
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+    width: 100%;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sepia);
+    opacity: 0.5;
+  }
+  .divider span {
+    font-size: 18px;
+    color: var(--sepia);
+  }
+ 
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.5rem;
+  }
+ 
+  /* ── HEADINGS ── */
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+ 
+  /* ─────────────── HOME ─────────────── */
+  #home {
+    background: var(--ink);
+    justify-content: center;
+    text-align: center;
+    padding-top: 52px;
+  }
+ 
+  .home-ornament {
+    color: var(--sepia);
+    font-size: 28px;
+    letter-spacing: 0.3em;
+    margin-bottom: 2rem;
+    opacity: 0.7;
+  }
+ 
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 8vw, 3.2rem);
+    color: var(--sepia-light);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+ 
+  .home-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: var(--sepia);
+    margin-bottom: 2.5rem;
+  }
+ 
+  .home-line {
+    width: 80px;
+    height: 1px;
+    background: var(--sepia);
+    margin: 0 auto 2rem;
+  }
+ 
+  .home-meta {
+    margin-bottom: 3rem;
+  }
+ 
+  .home-meta p {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sepia-light);
+    opacity: 0.7;
+    margin-bottom: 0.25rem;
+  }
+ 
+  .home-meta .subject {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--sepia);
+    letter-spacing: 0.05em;
+    text-transform: none;
+    opacity: 1;
+    margin-bottom: 1.25rem;
+  }
+ 
+  .members-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .members-list span {
+    font-size: 15px;
+    color: var(--sepia-light);
+    opacity: 0.85;
+  }
+ 
+  .home-prof {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-top: 1rem;
+  }
+  .home-prof strong {
+    color: var(--sepia);
+    font-weight: 400;
+    font-style: italic;
+  }
+ 
+  .cta-btn {
+    display: inline-block;
+    background: none;
+    border: 1.5px solid var(--sepia);
+    color: var(--sepia-light);
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    font-weight: bolder;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--sepia);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+    z-index: -1;
+  }
+  .cta-btn:hover { color: var(--ink); }
+  .cta-btn:hover::before { transform: scaleX(1); }
+ 
+  .scroll-hint {
+    margin-top: 2rem;
+    color: var(--ink-faint);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+ 
+  /* ─────────────── INTRODUCTION ─────────────── */
+  #introduction { background: var(--parchment); }
+ 
+  .intro-quote {
+    border-left: 3px solid var(--sepia);
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0 2rem;
+    background: var(--parchment-dark);
+  }
+  .intro-quote p {
+    font-style: normal;
+    font-size: 18px;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+  .intro-quote cite {
+    display: block;
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-top: 0.5rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+  }
+ 
+  .site-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+  .site-pill {
+    background: var(--ink);
+    color: var(--sepia-light);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid var(--sepia);
+  }
+ 
+  /* ─────────────── TIMELINE ─────────────── */
+  #timeline { background: var(--parchment-dark); }
+ 
+  .timeline-wrap {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 2rem;
+  }
+  .timeline-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--sepia);
+    opacity: 0.5;
+  }
+ 
+  .tl-item {
+    position: relative;
+    margin-bottom: 2rem;
+    cursor: pointer;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -2.375rem;
+    top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sepia);
+    border: 2px solid var(--parchment-dark);
+  }
+ 
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--sepia);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+ 
+  .tl-event {
+    font-size: 20px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+ 
+  .tl-detail {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    margin-top: 0.25rem;
+    display: none;
+    line-height: 1.6;
+  }
+  .tl-item.open .tl-detail { display: block; }
+ 
+  /* ── PHOTO css ── */
+  .photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.visit-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.visit-photo:hover {
+  transform: scale(1.03);
+}
+
+.artifact-photo {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+  /* ─────────────── SITES ─────────────── */
+  #sites { background: var(--parchment); padding-bottom: 0; }
+ 
+  .site-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 0;
+    width: 100%;
+    border-bottom: 2px solid var(--sepia);
+    overflow-x: auto;
+  }
+  .site-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    color: var(--ink-faint);
+    font-family: 'EB Garamond', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: black;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .site-tab.active {
+    color: var(--sepia);
+    border-bottom-color: var(--sepia);
+  }
+ 
+  .site-panel { display: none; padding: 2rem 0; }
+  .site-panel.active { display: block; }
+ 
+  .site-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--sepia);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+ 
+  .site-panel h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-bottom: 1rem;
+  }
+ 
+  .info-card {
+    background: var(--parchment-dark);
+    border: 1px solid var(--sepia-light);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .info-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.5rem;
+  }
+  .info-card p {
+    font-size: 15px;
+    color: var(--ink-mid);
+    line-height: 1.65;
+  }
+ 
+  /* ─────────────── REFLECTION ─────────────── */
+  #reflection { background: var(--parchment-dark); }
+ 
+  .member-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .member-tab {
+    background: none;
+    border: 1px solid var(--sepia);
+    color: var(--ink-mid);
+    font-family: 'EB Garamond', serif;
+    font-size: 14px;
+    padding: 7px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .member-tab.active {
+    background: var(--ink);
+    color: var(--sepia-light);
+    border-color: var(--ink);
+  }
+ 
+  .member-panel { display: none; }
+  .member-panel.active { display: block; }
+ 
+  .member-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--sepia-light);
+  }
+  .member-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--sepia-light);
+    flex-shrink: 0;
+  }
+  .member-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .member-role {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+ 
+  .reflection-q {
+    font-weight: bolder;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(200,169,110,0.25);
+  }
+  .reflection-q:last-child { border-bottom: none; margin-bottom: 0; }
+ 
+  .q-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sepia);
+    margin-bottom: 0.35rem;
+  }
+ 
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-style: normal;
+    font-size: 16px;
+    color: var(--ink-mid);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+  }
+ 
+  .q-answer {
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.85;
+    background: rgba(200,169,110,0.1);
+    border-left: 3px solid var(--sepia);
+    padding: 1rem 1.25rem;
+    font-style: normal;
+    font-weight: 500;
+  }
+ 
+  /* ─────────────── LESSONS ─────────────── */
+  #lessons { background: var(--ink); }
+ 
+  #lessons .section-label { color: var(--sepia); }
+  #lessons h2 { color: var(--sepia-light); }
+  #lessons p { color: rgba(232,213,176,0.75); }
+ 
+  .lesson-card {
+    background: rgba(200,169,110,0.08);
+    border: 1px solid rgba(200,169,110,0.25);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .lesson-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--sepia-light);
+    margin-bottom: 0.4rem;
+  }
+  .lesson-card p {
+    font-size: 15px;
+    color: rgba(232,213,176,0.65);
+    line-height: 1.65;
+  }
+  .lesson-num {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--sepia);
+    margin-bottom: 0.3rem;
+    font-family: 'Playfair Display', serif;
+  }
+ 
+  /* ─────────────── ABOUT ─────────────── */
+  #about { background: var(--parchment); }
+ 
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .about-card {
+    background: var(--parchment-dark);
+    border: 1px solid var(--sepia-light);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .about-card .av {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 2px solid var(--sepia);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--sepia-light);
+    margin: 0 auto 0.75rem;
+  }
+  .about-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .about-card p {
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+ 
+  .about-prof {
+    background: var(--ink);
+    border: 1px solid var(--sepia);
+    padding: 1.25rem;
+    text-align: center;
+    margin-top: 1rem;
+  }
+  .about-prof p { color: var(--sepia-light); font-size: 13px; letter-spacing: 0.05em; }
+  .about-prof h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--sepia);
+    margin: 0.25rem 0;
+  }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 2px solid var(--sepia);
+    text-align: center;
+    padding: 2rem 1.25rem;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.08em;
+  }
+  footer span { color: var(--sepia); }
+ 
+  /* ── PROSE ── */
+  .prose p {
+    margin-bottom: 1rem;
+    color: var(--ink-mid);
+    font-size: 20px;
+  }
+ 
+  /* ── COMPARISON VIEW toggle ── */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+ 
+  .compare-col {
+    background: var(--parchment);
+    border: 1px solid var(--sepia-light);
+    padding: 1rem;
+  }
+  .compare-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--sepia-light);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .compare-answer {
+    font-size: 15px;
+    color: var(--ink);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.7;
+    padding: 0.5rem 0.75rem;
+    border-left: 2px solid var(--sepia);
+    background: rgba(200,169,110,0.08);
+    margin-bottom: 0.75rem;
+  }
+</style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Rizal: Footsteps of a Hero</span>
+  <button class="nav-menu-btn" onclick="openDrawer()">☰ Navigate</button>
+</nav>
+ 
+<!-- DRAWER -->
+<div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <h3>Pages</h3>
+  <a href="#home" onclick="closeDrawer()">Home</a>
+  <a href="#introduction" onclick="closeDrawer()">Introduction</a>
+  <a href="#timeline" onclick="closeDrawer()">Rizal Timeline</a>
+  <h3>Historical Sites</h3>
+  <a href="#sites" onclick="closeDrawer(); switchSite(0)">Intramuros</a>
+  <a href="#sites" onclick="closeDrawer(); switchSite(1)">Luneta / Rizal Park</a>
+  <a href="#sites" onclick="closeDrawer(); switchSite(2)">National Museum of Fine Arts</a>
+  <h3>Reflections</h3>
+  <a href="#reflection" onclick="closeDrawer(); switchMember(0)">Raven Ramos</a>
+  <a href="#reflection" onclick="closeDrawer(); switchMember(1)">Erl Lorence Nievera</a>
+  <a href="#reflection" onclick="closeDrawer(); switchMember(2)">Mark Cardenas</a>
+  <a href="#reflection" onclick="closeDrawer(); showCompare()">Comparison View</a>
+  <h3>More</h3>
+  <a href="#lessons" onclick="closeDrawer()">Lessons Learned</a>
+  <a href="#about" onclick="closeDrawer()">About the Group</a>
+</div>
+ 
+<!-- ══════════════ HOME ══════════════ -->
+<section id="home">
+  <div class="inner" style="display:flex;flex-direction:column;align-items:center;text-align:center;">
+    <p class="section-label" style="color:var(--sepia);opacity:0.6;font-size:11px;letter-spacing:0.2em;margin-bottom:1rem;">A Digital Scrapbook</p>
+    <h1 class="home-title">Footsteps of a Hero</h1>
+    <p class="home-subtitle">Tracing the Life & Legacy of Dr. José Rizal</p>
+    <div class="home-line"></div>
+ 
+    <div class="home-meta">
+      <p class="subject" style="color:var(--sepia);font-family:'Playfair Display',serif;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;">Life and Works of José Rizal</p>
+      <p style="color:var(--ink-faint);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1rem;">Group Members</p>
+      <div class="members-list">
+        <span>Raven Ramos</span>
+        <span>Erl Lorence Nievera</span>
+        <span>Mark Cardenas</span>
+      </div>
+      <p class="home-prof" style="margin-top:1.25rem;">Presented to <strong>Mr. Jordan Matuguinas</strong></p>
+    </div>
+ 
+    <a href="#introduction" class="cta-btn">⟶ &nbsp; Begin Our Journey</a>
+    <p class="scroll-hint" style="margin-top:1.5rem;">↓ scroll to explore</p>
+  </div>
+</section>
+ 
+<!-- ══════════════ INTRODUCTION ══════════════ -->
+<section id="introduction">
+  <div class="inner">
+    <p class="section-label">I. Introduction</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:1rem;">A Journey Through History</h2>
+    <div class="divider"><span>✦</span></div>
+ 
+    <div class="intro-quote">
+      <p>"The youth is the hope of our motherland."</p>
+      <cite>— Dr. José Protacio Rizal Mercado y Alonso Realonda</cite>
+    </div>
+ 
+    <div class="prose">
+      <p>This digital scrapbook documents our group's educational tour of three of the most significant historical sites connected to the life and legacy of Dr. José Rizal — the national hero of the Philippines. Through this journey, we walked the same grounds where Rizal lived, fought, and ultimately sacrificed his life for the freedom of his people.</p>
+      <p>Our tour took us to three remarkable destinations that together paint a complete picture of Rizal's life, ideals, and enduring impact on the Filipino nation.</p>
+    </div>
+ 
+    <div class="site-pills">
+      <span class="site-pill">Intramuros, Manila</span>
+      <span class="site-pill">Luneta / Rizal Park</span>
+      <span class="site-pill">National Museum of Fine Arts</span>
+    </div>
+ 
+    <div class="prose" style="margin-top:1rem;">
+      <p>Through this scrapbook, we share our photographs, research, personal reflections, and the profound lessons we carried home from each site. It is our hope that this work not only fulfills an academic requirement, but also serves as a sincere tribute to the hero who shaped our national identity.</p>
+    </div>
+ 
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#timeline" class="cta-btn">Explore Timeline ⟶</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════ TIMELINE ══════════════ -->
+<section id="timeline">
+  <div class="inner">
+    <p class="section-label">II. Rizal Timeline</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:0.5rem;">Key Moments in His Life</h2>
+    <p style="color:var(--ink-faint);font-size:14px;margin-bottom:0.5rem;">↓ Tap any event to expand</p>
+    <div class="divider"><span>✦</span></div>
+ 
+    <!-- ══ TIMELINE PHOTO — change this image when your photos are ready ══ -->
+    <!-- 📷 PHOTO CHANGE: Replace the photo-placeholder div below with an <img> tag -->
+    <!-- Example: <img src="your-photo.jpg" alt="Rizal Timeline" style="width:100%;margin-bottom:1.5rem;" /> -->
+    <figure class="visit-photo" style="margin-bottom:1.5rem;">
+        <img src="RizalPortrait.jpg" alt="Group photo or Rizal portrait" style="width:100%; border-radius:12px;">
+        <figcaption style="font-size:11px;opacity:0.6;">Group photo or Rizal portrait</figcaption>
+      </figure>
+ 
+    <div class="timeline-wrap">
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">June 19, 1861</p>
+        <p class="tl-event">Birth in Calamba, Laguna</p>
+        <p class="tl-detail">José Protacio Rizal Mercado y Alonso Realonda was born to Francisco Mercado Rizal and Teodora Alonso in Calamba, Laguna. He was the seventh of eleven children.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1877</p>
+        <p class="tl-event">Enrolls at Ateneo de Manila</p>
+        <p class="tl-detail">Rizal enrolled at Ateneo de Manila where he excelled in academics, arts, and sports — graduating with the highest honors at the age of 16.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1882</p>
+        <p class="tl-event">Departs for Spain</p>
+        <p class="tl-detail">Rizal left the Philippines in secret to pursue further studies in Europe, eventually enrolling at the Universidad Central de Madrid. This marked the beginning of his life as a reformist abroad.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1887</p>
+        <p class="tl-event">Publishes Noli Me Tangere</p>
+        <p class="tl-detail">Rizal published his first novel, Noli Me Tangere, in Berlin. The book exposed the abuses of the Spanish colonial government and the Catholic friars, awakening Filipino national consciousness.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1891</p>
+        <p class="tl-event">Publishes El Filibusterismo</p>
+        <p class="tl-detail">The darker and more radical sequel to Noli Me Tangere, El Filibusterismo was published in Ghent, Belgium. It depicted the consequences of colonial oppression and the anger it breeds.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1892</p>
+        <p class="tl-event">Founds La Liga Filipina; Exiled to Dapitan</p>
+        <p class="tl-detail">Upon returning to the Philippines, Rizal founded La Liga Filipina, a civic organization that sought peaceful reform. He was arrested shortly after and exiled to Dapitan, where he remained for four years.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">1896</p>
+        <p class="tl-event">Arrested, tried for sedition and rebellion</p>
+        <p class="tl-detail">Despite his pleas for peaceful reform and his opposition to the Katipunan uprising, Rizal was arrested, tried by a military court, and found guilty of sedition, rebellion, and conspiracy.</p>
+      </div>
+      <div class="tl-item" onclick="toggleTl(this)">
+        <p class="tl-year">December 30, 1896</p>
+        <p class="tl-event">Execution at Bagumbayan (Luneta)</p>
+        <p class="tl-detail">Dr. José Rizal was executed by firing squad at Bagumbayan, now known as Luneta or Rizal Park, in Manila. He was 35 years old. Before his death, he wrote Mi Último Adiós — a farewell poem to his beloved homeland.</p>
+      </div>
+    </div>
+ 
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#sites" class="cta-btn">Visit the Sites ⟶</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════ HISTORICAL SITES ══════════════ -->
+<section id="sites" style="min-height:auto;padding-bottom:4rem;">
+  <div class="inner">
+    <p class="section-label">III. Historical Sites</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:1rem;">Places We Visited</h2>
+    <div class="divider"><span>✦</span></div>
+ 
+    <div class="site-tabs">
+      <button class="site-tab active" onclick="switchSite(0)">Intramuros</button>
+      <button class="site-tab" onclick="switchSite(1)">Luneta Park</button>
+      <button class="site-tab" onclick="switchSite(2)">National Museum of Fine Arts</button>
+    </div>
+ 
+    <!-- ══ INTRAMUROS ══ -->
+    <div class="site-panel active" id="site-0">
+        <span class="site-tag">Site 01</span>
+        <h2>Intramuros, Manila</h2>
+        <p style="color:var(--ink-faint);font-size:13px;margin-bottom:1rem;">📍 Manila, Metro Manila</p>
+      
+        <div class="info-card">
+          <h4>Historical Background</h4>
+          <p>Intramuros, meaning "within the walls," is a 16th-century walled city built by the Spanish colonial government in 1571. 
+            It served as the seat of political and religious power in the Philippines for over 300 years. Within its stone walls stood Fort Santiago — 
+            the notorious prison where Rizal was held before his execution. His final steps from his cell to the execution ground at Bagumbayan made Intramuros an 
+            inseparable part of his story.</p>
+        </div>
+      
+        <div class="info-card">
+          <h4>Connection to Rizal</h4>
+          <p>Fort Santiago, located inside Intramuros, was where Rizal spent his final days. His cell, 
+            now preserved as a museum, displays his last writings including Mi Último Adiós. Footstep markers on the ground trace the
+             exact path he walked to his execution — a chilling and humbling reminder of his ultimate sacrifice.</p>
+        </div>
+      
+        <div class="info-card" style="border-color:var(--sepia);">
+          <h4>Did You Know?</h4>
+          <p>Rizal secretly rolled the manuscript of Mi Último Adiós inside an oil lamp and passed it to his family hours before his death. 
+            The poem was discovered after his execution and became one of the most beloved works in Philippine literature.</p>
+        </div>
+      
+        <!-- ══ INTRAMUROS PHOTOS ══ -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1.5rem 0 0.5rem;">Our Visit — Photographs</p>
+        <div class="photo-grid">
+          <figure>
+            <img src="prisoncell.jpg" class="visit-photo">
+            <figcaption>Prisoncell of Rizal</figcaption>
+          </figure>
+          <figure>
+            <img src="alcohol.jpg" class="visit-photo">
+            <figcaption>Alcohol Stove / Mi Último Adiós</figcaption>
+          </figure>
+          <figure>
+            <img src="FencingVest.jpg" class="visit-photo">
+            <figcaption>Fencing Vest of Rizal</figcaption>
+          </figure>
+          <figure>
+            <img src="suitrizal.jpg" class="visit-photo">
+            <figcaption>Rizal clothes when he traveled to Europe</figcaption>
+          </figure>
+        </div>
+      
+        <!-- ══ ARTIFACTS & EXHIBITS ══ -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1rem 0 0.5rem;">
+          Artifacts & Exhibits
+        </p>
+        <figure>
+          <img src="the_last_walk.jpg" class="visit-photo">
+          <figcaption>The Last Walk of Rizal</figcaption>
+        </figure>
+      </div>
+      
+ 
+    <!-- ══ LUNETA ══ -->
+    <div class="site-panel" id="site-1">
+        <span class="site-tag">Site 02</span>
+        <h2>Luneta — Rizal Park</h2>
+        <p style="color:var(--ink-faint);font-size:13px;margin-bottom:1rem;">📍 Ermita, Manila</p>
+      
+        <div class="info-card">
+          <h4>Historical Background</h4>
+          <p>Rizal Park, commonly known as Luneta, is a historic urban park in Manila spanning approximately 58 hectares. Originally called Bagumbayan Field during the Spanish colonial period, it was the site of public executions. The park was renamed in honor of Dr. José Rizal after his execution there on December 30, 1896. Today, it stands as the most visited national park in the Philippines and serves as a powerful symbol of the nation's struggle for freedom.</p>
+        </div>
+      
+        <div class="info-card">
+          <h4>Connection to Rizal</h4>
+          <p>This is where Rizal was executed by firing squad at dawn on December 30, 1896. The exact spot of his execution is now marked by a simple marker on the ground. His remains were initially buried without ceremony in Paco Cemetery but were later transferred to the Rizal Monument within the park — a bronze statue and granite obelisk that stands as the most iconic monument in the Philippines.</p>
+        </div>
+      
+        <div class="info-card" style="border-color:var(--sepia);">
+          <h4>Did You Know?</h4>
+          <p>Rizal reportedly turned to face the firing squad instead of turning his back as ordered. He chose to die facing the guns — a final act of courage and dignity that became part of his enduring legend.</p>
+        </div>
+      
+        <!-- ══ LUNETA PHOTOS ══ -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1.5rem 0 0.5rem;">
+          Our Visit — Photographs
+        </p>
+      
+        <div class="photo-grid">
+          <figure>
+            <img src="Title(luneta).jpg" class="visit-photo">
+            <figcaption>Martyrdom of Dr. Jose Rizal</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="rizal_growingup.jpg" class="visit-photo">
+            <figcaption>Rizal Growing-Up</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="Rebulto_rizal.jpg" class="visit-photo">
+            <figcaption>Rizal Monument</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="lastFarewell.jpg" class="visit-photo">
+            <figcaption>His Last Farewell</figcaption>
+          </figure>
+        </div>
+      
+        <!-- ══ ARTIFACTS & EXHIBITS ══ -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1rem 0 0.5rem;">
+          Artifacts & Exhibits
+        </p>
+      
+        <figure>
+          <img src="binaril_rizal.jpg" class="visit-photo">
+          <figcaption>The Execution</figcaption>
+        </figure>
+      </div> <!-- END OF site-1 -->
+ 
+    <!-- ══ National Museum ══ -->
+    <div class="site-panel" id="site-2">
+        <span class="site-tag">Site 03</span>
+        <h2>National Museum of Fine Arts</h2>
+        <p style="color:var(--ink-faint);font-size:13px;margin-bottom:1rem;">
+          📍 Padre Burgos Ave, Ermita, Manila
+        </p>
+      
+        <div class="info-card">
+          <h4>Historical Background</h4>
+          <p>
+            The National Museum of Fine Arts is one of the premier cultural institutions
+            in the Philippines. Housed in the historic Legislative Building, it preserves
+            and showcases significant works of Filipino artists, including masterpieces
+            that reflect the nation's history, identity, and cultural heritage.
+          </p>
+        </div>
+      
+        <div class="info-card">
+          <h4>Connection to Rizal</h4>
+          <p>
+            The museum contains artworks and historical exhibits that portray the life,
+            ideals, and legacy of Dr. José Rizal. Through paintings, sculptures, and
+            historical displays, visitors gain a deeper understanding of Rizal's role
+            in shaping Filipino nationalism and inspiring future generations.
+          </p>
+        </div>
+      
+        <div class="info-card" style="border-color:var(--sepia);">
+          <h4>Did You Know?</h4>
+          <p>
+            One of the museum's most famous masterpieces is Juan Luna's
+            <em>Spoliarium</em>, a monumental painting that Rizal and other Filipino
+            reformists admired for its symbolism and powerful message about oppression
+            and freedom.
+          </p>
+        </div>
+      
+        <!-- PHOTOS -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1.5rem 0 0.5rem;">
+          Our Visit — Photographs
+        </p>
+      
+        <div class="photo-grid">
+          <figure>
+            <img src="Spolarium.jpg" class="visit-photo">
+            <figcaption>Spolarium</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="Diploma.jpg" class="visit-photo">
+            <figcaption>Rizal Diploma</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="SanPablo.jpg" class="visit-photo">
+            <figcaption>SanPablo</figcaption>
+          </figure>
+      
+          <figure>
+            <img src="hosipina.jpg" class="visit-photo">
+            <figcaption>Rizal's Wife</figcaption>
+          </figure>
+        </div>
+      
+        <!-- ARTIFACTS -->
+        <p style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);margin:1rem 0 0.5rem;">
+          Artifacts & Exhibits
+        </p>
+      
+        <figure>
+          <img src="Oyang.jpg" class="visit-photo">
+          <figcaption>Rizal's Mother</figcaption>
+        </figure>
+      </div> <!-- END OF site-2 -->
+ 
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#reflection" class="cta-btn">Read Reflections ⟶</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════ REFLECTION CENTER ══════════════ -->
+<section id="reflection">
+  <div class="inner">
+    <p class="section-label">IV. Reflection Center</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:0.5rem;">Personal Reflections</h2>
+    <p style="color:var(--ink-faint);font-size:14px;margin-bottom:1.5rem;">Select a member to read their reflection, or view them side by side.</p>
+    <div class="divider"><span>✦</span></div>
+ 
+    <div class="member-tabs">
+      <button class="member-tab active" onclick="switchMember(0)">Raven Ramos</button>
+      <button class="member-tab" onclick="switchMember(1)">Erl Lorence</button>
+      <button class="member-tab" onclick="switchMember(2)">Mark Cardenas</button>
+      <button class="member-tab" id="compare-tab" onclick="showCompare()" style="border-style:dashed;">⇄ Compare</button>
+    </div>
+ 
+    <!-- ══ MEMBER 1: RAVEN RAMOS ══ -->
+    <div class="member-panel active" id="member-0">
+      <div class="member-header">
+        <div class="member-avatar">RR</div>
+        <div>
+          <p class="member-name">Raven Ramos</p>
+          <p class="member-role">Group Leader · Life and Works of José Rizal</p>
+        </div>
+      </div>
+ 
+      <!-- ══ RAVEN REFLECTION PHOTO ══ -->
+      <!-- 📷 PHOTO CHANGE: Replace with <img> of Raven's individual or group photo from the tour -->
+      <figure class="visit-photo" style="margin-bottom:1.5rem;">
+        <img src="ravenPhoto.jpg" alt="Raven's photo from the tour" style="width:100%; height:800px; object-fit:cover; border-radius:12px;">
+        <figcaption style="font-size:11px;opacity:0.6;">Raven's photo from the tour</figcaption>
+      </figure>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 01</p>
+        <p class="q-text">"What did you learn?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">I've learned that Filipinos really value the life and sacrifices of Dr. José Rizal. 
+            Rizal was not just a man who wrote books and fought for our country, but also a loyal son, a loving family member, and a true patriot. 
+            He cared deeply for the Filipino people who suffered during his time. Through his talent in writing, he expressed his love for the country and inspired Filipinos to seek freedom, justice, and education.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 02</p>
+        <p class="q-text">"How does this place connect to Rizal's life and values?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">Rizal Park, Fort Santiago, Intramuros, and the National Museum of Fine Arts are connected to Rizal's life and values. 
+            Rizal Park is where he was executed for fighting for the freedom of Filipinos. Fort Santiago is where he was jailed before his death. 
+            Intramuros shows what the Philippines was like during Rizal's time. 
+            The National Museum of Fine Arts shows the importance of art, culture, and history, which Rizal also valued. 
+            These places helped me understand Rizal's love for the country, education, and the Filipino people.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 03</p>
+        <p class="q-text">"How does this inspire you as a Filipino student?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">As a student from Generation Z, I am amazed by how talented and intelligent Rizal was even without the internet and modern technology. 
+            He used his knowledge and skills to educate people and express his ideas through writing. This inspires me to value education, develop my talents, and use them to help others and contribute to society.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 04</p>
+        <p class="q-text">"Which part of Rizal's life story resonated with you the most during the tour, and why?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">The part that resonated with me the most was when Rizal continued to write and fight for the rights of Filipinos even though he knew it could put his life in danger. 
+            His bravery and dedication inspired me because he chose to stand for what was right despite the risks and challenges he faced.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 05</p>
+        <p class="q-text">"If Dr. José Rizal were alive today, what do you think he would say about the current situation of our country?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">I think Rizal would encourage Filipinos to be united, responsible, and active citizens. 
+            He would remind us that education is important and that every Filipino has a role in improving the country. 
+            He would encourage us to solve problems peacefully and work together for a better future.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 06</p>
+        <p class="q-text">"How did visiting these sites strengthen your identity and pride as a Filipino?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">Visiting Intramuros, Luneta, Fort Santiago, and National Museum of Fine Arts helped me better understand the history of our country and the sacrifices made by our national hero. 
+            It made me feel more connected to my Filipino identity and more proud of our culture, history, and the people who fought for our freedom.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 07</p>
+        <p class="q-text">"Which value of Rizal stood out to you the most, and how can you apply it in your daily life?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">The value that stood out to me the most is his love for the country.
+            I can apply this value by studying hard, being responsible, respecting others, following rules, and doing my best to become a productive citizen. 
+            In my own simple way, I can contribute to the progress of our nation.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 08</p>
+        <p class="q-text">"After learning more about Rizal's sacrifices, what concrete steps can you take to contribute to your school, community, or nation?"</p>
+        <!-- ✏️ RAVEN: Replace the text below with your actual answer -->
+        <div class="q-answer">After learning about Rizal's sacrifices, I realized that helping the country does not always require great actions. 
+            I can contribute by being a responsible person, helping my community, respecting others, and promoting honesty and kindness, 
+            Supporting our local and By doing these simple things, I can honor Rizal's legacy and become a better Filipino citizen.</div>
+      </div>
+    </div>
+ 
+    <!-- ══ MEMBER 2: ERL LORENCE NIEVERA ══ -->
+    <div class="member-panel" id="member-1">
+      <div class="member-header">
+        <div class="member-avatar">EN</div>
+        <div>
+          <p class="member-name">Erl Lorence Nievera</p>
+          <p class="member-role">Group Member & Programmer · Life and Works of José Rizal</p>
+        </div>
+      </div>
+ 
+      <!-- ══ ERL REFLECTION PHOTO ══ -->
+      <!-- 📷 PHOTO CHANGE: Replace with <img> of Erl's individual or group photo from the tour -->
+      <figure class="visit-photo" style="margin-bottom:1.5rem;">
+        <img src="TeamPhoto.jpg" alt="Erl's photo from the tour" style="width:100%; height:800px; object-fit:cover; border-radius:12px;">
+        <figcaption style="font-size:11px;opacity:0.6;">Erl's photo from the tour</figcaption>
+      </figure>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 01</p>
+        <p class="q-text">"What did you learn?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">I learned that Rizal wasn't just a perfect figure in a textbook he was a real person who felt fear, doubt, and frustration. 
+            Seeing his actual writings, clothes, and prison cell made me realize that his greatest weapon wasn't political power or military strength,
+            but his mind and his choice to never stay silent in the face of injustice.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 02</p>
+        <p class="q-text">"How does this place connect to Rizal's life and values?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">Visiting places like Fort Santiago or his birthplace brings his values of nationalism and educational reform to life. 
+            These sites mark the physical boundaries where he was oppressed, yet his intellect broke through those walls. 
+            They show how he lived out his belief that true freedom begins with an awakened mind.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 03</p>
+        <p class="q-text">"How does this inspire you as a Filipino student?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">It reminds me that being a student is a privilege and a responsibility. Rizal fought so hard for our right to be educated.
+             It inspires me to stop treating school as just a race for grades or a diploma, and start viewing it as a way to equip myself so I can actually help others later on.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 04</p>
+        <p class="q-text">"Which part of Rizal's life story resonated with you the most during the tour, and why?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">His final days in Fort Santiago resonated with me the most. Knowing he was facing death but spent his remaining hours writing Mi Último Adiós to comfort his country is incredibly moving.
+             It showed me that true bravery isn't about being fearless; it's about caring for something bigger than yourself even when you are terrified.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 05</p>
+        <p class="q-text">"If Dr. José Rizal were alive today, what do you think he would say about the current situation of our country?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">He would probably be heartbroken by our lack of historical memory and how easily we are manipulated by fake news and political division. 
+            However, I think he would also see hope in the youth.
+            He would likely tell us: "I gave you the tools of literacy and truth; stop using them to fight each other online and start using them to hold leaders accountable."</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 06</p>
+        <p class="q-text">"How did visiting these sites strengthen your identity and pride as a Filipino?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">It made me realize that being Filipino means inheriting a legacy of resilience, not just colonial suffering. 
+            Standing where heroes stood makes me proud because it proves our ancestors didn't just accept defeat they fought back with brilliance, art, and dignity. 
+            It makes me want to carry that dignity today.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 07</p>
+        <p class="q-text">"Which value of Rizal stood out to you the most, and how can you apply it in your daily life?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">His pursuit of knowledge stood out the most. In my daily life, I can apply this by practicing critical thinking. 
+            Instead of blindly sharing unverified posts on social media or accepting things at face value, I can choose to research, read deeply, and combat the misinformation that harms our communities today.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 08</p>
+        <p class="q-text">"After learning more about Rizal's sacrifices, what concrete steps can you take to contribute to your school, community, or nation?"</p>
+        <!-- ✏️ ERL: Replace the text below with your actual answer -->
+        <div class="q-answer">Rizal's sacrifices show that we do not need to die for our country, but rather live purposefully for it. 
+            In school, I can honor his belief in education by tutoring struggling classmates to lift each other up. In the community, I will join local clean-up drives and youth programs, proving that nation-building starts at home. 
+            Finally, I will support the nation by buying from local businesses and registering to vote as an informed citizen. 
+            These practical steps help build the progressive, self-reliant society Rizal envisioned.</div>
+      </div>
+    </div>
+ 
+    <!-- ══ MEMBER 3: MARK CARDENAS ══ -->
+    <div class="member-panel" id="member-2">
+      <div class="member-header">
+        <div class="member-avatar">MC</div>
+        <div>
+          <p class="member-name">Mark Cardenas</p>
+          <p class="member-role">Group Member & Programmer · Life and Works of José Rizal</p>
+        </div>
+      </div>
+ 
+      <!-- ══ MARK REFLECTION PHOTO ══ -->
+      <!-- 📷 PHOTO CHANGE: Replace with <img> of Mark's individual or group photo from the tour -->
+      <figure class="visit-photo" style="margin-bottom:1.5rem;">
+        <img src="MarkYummy.jpg" alt="Mark's photo from the tour" style="width:100%; height:800px; object-fit:cover; border-radius:12px;">
+        <figcaption style="font-size:11px;opacity:0.6;">Mark's photo from the tour</figcaption>
+      </figure>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 01</p>
+        <p class="q-text">"What did you learn?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">I learned that Rizal's greatness was not achieved overnight. His success came from years of hard work, discipline, and dedication to learning. 
+            Through the exhibits and historical sites, I discovered that Rizal continuously developed his talents and used them for the benefit of others.</div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 02</p>
+        <p class="q-text">"How does this place connect to Rizal's life and values?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">The places we visited illustrate different aspects of Rizal's character. 
+            Fort Santiago demonstrates his courage, Rizal Park represents his sacrifice, and the National Museum showcases his creativity and intelligence.
+            Together, they reveal the values that guided his life.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 03</p>
+        <p class="q-text">"How does this inspire you as a Filipino student?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">The tour motivates me to become more responsible in my studies and personal development. 
+            Rizal showed that education is a powerful tool for creating positive change.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 04</p>
+        <p class="q-text">"Which part of Rizal's life story resonated with you the most during the tour, and why?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">The part that resonated with me the most was his years studying abroad. 
+            Despite being far from home, he never forgot the problems faced by Filipinos and continued advocating for reform.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 05</p>
+        <p class="q-text">"If Dr. José Rizal were alive today, what do you think he would say about the current situation of our country?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">I think Rizal would encourage Filipinos to become informed, disciplined, and united. 
+            He would likely remind us that meaningful change begins with responsible citizenship.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 06</p>
+        <p class="q-text">"How did visiting these sites strengthen your identity and pride as a Filipino?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">Visiting these historical places helped me appreciate the rich history 
+            of our nation and the sacrifices made by those who fought for our rights and freedoms.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 07</p>
+        <p class="q-text">"Which value of Rizal stood out to you the most, and how can you apply it in your daily life?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">The value that stood out most to me was the pursuit of knowledge. 
+            I can apply this by studying diligently, remaining curious, and continuously improving myself.
+        </div>
+      </div>
+ 
+      <div class="reflection-q">
+        <p class="q-label">Question 08</p>
+        <p class="q-text">"After learning more about Rizal's sacrifices, what concrete steps can you take to contribute to your school, community, or nation?"</p>
+        <!-- ✏️ MARK: Replace the text below with your actual answer -->
+        <div class="q-answer">I can contribute by being an active participant in school activities, helping classmates, promoting respect, 
+            and using my skills and knowledge to serve others.
+        </div>
+      </div>
+    </div>
+ 
+    <!-- ══ COMPARISON VIEW ══ -->
+    <div class="member-panel" id="member-compare">
+      <p style="font-size:14px;color:var(--ink-faint);margin-bottom:1.5rem;">Viewing all three members' reflections side by side. Scroll down to compare answers to the same question.</p>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 01 — What did you learn?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">I learned that Rizal wasn't just a distant historical figure; he was a deeply caring son, family man, and empathetic patriot. 
+            His greatest weapon was his writing, which he used to champion the suffering Filipino people and inspire them to fight for freedom, justice, and education.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">I learned that Rizal wasn't just a perfect figure in a textbook; he was a real person who felt fear, doubt, and frustration. 
+            His greatest weapon was his mind and his choice to never stay silent in the face of injustice.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">Dr. José Rizal's greatness was the result of lifelong discipline, hard work, and a continuous dedication to learning rather than overnight success.
+            He constantly developed his diverse talents not for personal gain, but to serve and benefit others.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 02 — Connection to Rizal's life and values?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">historical sites aren't just old tourist spots; they are tangible reminders of Rizal's life, struggles, and values. 
+            From the walls of his prison in Fort Santiago to the ground where he was executed in Rizal Park, seeing Intramuros and the National Museum 
+            helped me truly understand how much he deeply valued our history, culture, and ultimate freedom.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">Visiting places like Fort Santiago or his birthplace brings his values of nationalism and educational reform to life. 
+            They show how he lived out his belief that true freedom begins with an awakened mind.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">The locations visited highlight different core values that defined Dr. José Rizal's life: Fort Santiago reflects his courage, Rizal Park symbolizes his ultimate sacrifice, 
+            and the National Museum showcases his creativity and intelligence.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 03 — How does this inspire you as a Filipino student?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Rizal's immense talent and intelligence without modern technology prove the power of an educated mind. 
+            This inspires youth to value education, develop their skills, and use them to actively contribute to society.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">It reminds me that being a student is a privilege and a responsibility. 
+            It inspires me to stop treating school as just a race for grades and start viewing it as a way to equip myself so I can actually help others.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">The tour serves as an inspiration to pursue personal growth and academic excellence with greater responsibility. Following Dr. José Rizal's example, it highlights education not just as a personal achievement, 
+            but as a powerful catalyst for driving positive change in society.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 04 — Which part of Rizal's story resonated most?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Rizal's bravery in writing and fighting for Filipino rights, despite knowing his life was in danger, is deeply inspiring. 
+            His dedication shows the power of standing for what is right regardless of the risks.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">His final days in Fort Santiago resonated most. 
+            Knowing he faced death but spent his remaining hours writing Mi Último Adiós showed me that bravery is about caring for something bigger than yourself even when terrified.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">Rizal's years studying abroad were the most impactful part of the tour. Despite the distance, he remained deeply connected to the struggles of his homeland, 
+            continuously using his time overseas to advocate for reforms and the welfare of Filipinos.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 05 — If Rizal were alive today?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Rizal would encourage Filipinos to be united, responsible, and active citizens. 
+            He would remind us that education is vital and that every citizen has a role in nation-building, urging us to solve problems peacefully and work together for a better future.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">He would be heartbroken by our lack of historical memory and how easily we are manipulated by fake news.
+            But he would also see hope in the youth and tell us to use literacy and truth to hold leaders accountable.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">I think Rizal would encourage Filipinos to become informed, disciplined, and united.
+            He would likely remind us that meaningful change begins with responsible citizenship.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 06 — How did the sites strengthen your Filipino identity?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Visiting these historic sites deepens one's understanding of our country's history and Rizal's sacrifices. 
+            Experiencing where these events unfolded creates a stronger connection to Filipino identity, sparking greater pride in our culture, history, and the heroes who fought for our freedom.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">It made me realize that being Filipino means inheriting a legacy of resilience. 
+            Our ancestors fought back with brilliance, art, and dignity — and that makes me want to carry that dignity today.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">Visiting these historical places helped me appreciate the rich history of our 
+            nation and the sacrifices made by those who fought for our rights and freedoms.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 07 — Which value of Rizal stood out most?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Rizal's love for the country stands out the most. This value can be applied by studying hard, being responsible, 
+            respecting others, and following rules. 
+            By striving to become a productive citizen, anyone can contribute to the progress of the nation in their own simple way.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">His pursuit of knowledge.
+            I can apply it by practicing critical thinking choosing to research and read deeply instead of blindly sharing unverified posts that harm our communities.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">The value that stood out most to me was the pursuit of knowledge. I can apply this by studying diligently, remaining curious, and continuously improving myself.</div></div>
+        </div>
+      </div>
+ 
+      <div style="margin-bottom:2rem;">
+        <p class="q-label" style="margin-bottom:0.75rem;">Question 08 — Concrete steps you can take?</p>
+        <div class="compare-grid">
+          <div class="compare-col"><h4>Raven Ramos</h4><div class="compare-answer">Rizal's sacrifices show that helping the country does not require grand actions.
+            We can contribute simply by being responsible, helping the community, treating others with respect, promoting kindness, and supporting local businesses. 
+            These simple acts honor his legacy and build a better nation.</div></div>
+          <div class="compare-col"><h4>Erl Lorence Nievera</h4><div class="compare-answer">Tutoring struggling classmates, joining community clean-up drives and food programs, buying from local businesses, and preparing to become an informed, registered voter.</div></div>
+          <div class="compare-col"><h4>Mark Cardenas</h4><div class="compare-answer">I can contribute by being an active participant in school activities, helping classmates, promoting respect, and using my skills and knowledge to serve others.</div></div>
+        </div>
+      </div>
+    </div>
+ 
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#lessons" class="cta-btn">Our Lessons Learned ⟶</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════ LESSONS LEARNED ══════════════ -->
+<section id="lessons">
+  <div class="inner">
+    <p class="section-label">V. Lessons Learned</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:0.5rem;">Key Takeaways from Our Journey</h2>
+    <p style="margin-bottom:2rem;">A summary of the most meaningful insights our group carried home from the tour.</p>
+    <div class="divider" style="--sepia:rgba(200,169,110,0.4);"><span style="color:rgba(200,169,110,0.5);">Takeaways:</span></div>
+ 
+    <div class="lesson-card">
+      <p class="lesson-num">Takeaway 01</p>
+      <h4>History is not just in books — it lives in places</h4>
+      <p>Walking through Fort Santiago, standing at the execution ground in Luneta, and stepping into Rizal's childhood home in Calamba made history tangible in a way that no textbook can replicate. These places hold the weight of what Rizal endured and what he chose, and being there reminded us that our past is not abstract — it is written in stone, wood, and soil.</p>
+    </div>
+ 
+    <div class="lesson-card">
+      <p class="lesson-num">Takeaway 02</p>
+      <h4>The pen is the most powerful weapon for change</h4>
+      <p>Rizal never held a sword. His weapons were his novels, essays, and poems. Noli Me Tangere and El Filibusterismo awakened a nation precisely because they told the truth with compassion and clarity. Our tour reinforced that education, critical thinking, and honest expression remain the most enduring tools for progress.</p>
+    </div>
+ 
+    <div class="lesson-card">
+      <p class="lesson-num">Takeaway 03</p>
+      <h4>Courage is a quiet, personal choice</h4>
+      <p>Rizal had every reason to save himself — he could have recanted, cooperated, or escaped. He chose not to. His courage was not theatrical; it was deliberate and deeply personal. This taught us that bravery is not the absence of fear, but the decision to stand by your values even when the cost is enormous.</p>
+    </div>
+ 
+    <div class="lesson-card">
+      <p class="lesson-num">Takeaway 04</p>
+      <h4>Our identity as Filipinos is worth knowing and protecting</h4>
+      <p>The tour left each of us with a stronger sense of who we are as Filipinos. Rizal believed in the potential of his people long before independence was achieved. That belief — that being Filipino is something to be proud of and something worth fighting for — is the most important lesson we took home.</p>
+    </div>
+ 
+    <div class="lesson-card">
+      <p class="lesson-num">Takeaway 05</p>
+      <h4>The youth carries the torch forward</h4>
+      <p>"The youth is the hope of our motherland." These words, spoken by Rizal over a century ago, rang louder than ever after our tour. We are that youth. The responsibility to honor his sacrifice does not rest with monuments or museums — it rests with us, in the everyday choices we make as students, citizens, and Filipinos.</p>
+    </div>
+ 
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="#about" class="cta-btn">Meet the Group ⟶</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ══════════════ ABOUT THE GROUP ══════════════ -->
+<section id="about">
+  <div class="inner">
+    <p class="section-label">VI. About the Group</p>
+    <h2 style="font-size:clamp(1.6rem,5vw,2.2rem);margin-bottom:0.5rem;">The People Behind This Project</h2>
+    <div class="divider"><span>✦</span></div>
+ 
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="av">RR</div>
+        <h4>Raven Ramos</h4>
+        <p>Group Leader & Designer</p>
+      </div>
+      <div class="about-card">
+        <div class="av">EN</div>
+        <h4>Erl Lorence Nievera</h4>
+        <p>Group Member & Programmer</p>
+      </div>
+    </div>
+    <div style="max-width:260px;margin:0 auto;">
+      <div class="about-card" style="margin-top:0;">
+        <div class="av">MC</div>
+        <h4>Mark Cardenas</h4>
+        <p>Group Member & Programmer</p>
+      </div>
+    </div>
+ 
+    <div class="about-prof" style="margin-top:1.5rem;">
+      <p style="font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--sepia);opacity:0.7;margin-bottom:0.25rem;">Submitted to</p>
+      <h4>Mr. Jordan Matuguinas</h4>
+      <p style="margin-top:0.25rem;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;opacity:0.6;">Life and Works of José Rizal</p>
+      <p style="font-size:12px;color:rgba(232,213,176,0.5);margin-top:0.25rem;letter-spacing:0.05em;">UST Angelicum College</p>
+    </div>
+ 
+    <div style="margin-top:2rem;text-align:center;">
+      <div class="divider"><span>✦</span></div>
+      <p style="font-style:italic;color:var(--ink-faint);font-size:15px;margin-top:1rem;">"Ang hindi marunong lumingon sa pinanggalingan ay hindi makararating sa paroroonan."</p>
+      <p style="font-size:12px;color:var(--ink-faint);margin-top:0.5rem;letter-spacing:0.05em;">He who does not look back at where he came from will not reach his destination.</p>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <p>Footsteps of a Hero &nbsp;·&nbsp; <span>Life and Works of José Rizal</span></p>
+  <p style="margin-top:0.5rem;font-size:11px;">Raven Ramos &nbsp;·&nbsp; Erl Lorence Nievera &nbsp;·&nbsp; Mark Cardenas</p>
+  <p style="margin-top:0.25rem;font-size:11px;">Mr. Jordan Matuguinas &nbsp;·&nbsp; UST Angelicum College</p>
+</footer>
+ 
+<script>
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+ 
+  function toggleTl(el) {
+    el.classList.toggle('open');
+  }
+ 
+  function switchSite(idx) {
+    document.querySelectorAll('.site-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('.site-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+ 
+  function switchMember(idx) {
+    document.querySelectorAll('.member-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('.member-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+    document.getElementById('compare-tab').classList.remove('active');
+  }
+ 
+  function showCompare() {
+    document.querySelectorAll('.member-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.member-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('compare-tab').classList.add('active');
+    document.getElementById('member-compare').classList.add('active');
+  }
+</script>
+</body>
+</html>
